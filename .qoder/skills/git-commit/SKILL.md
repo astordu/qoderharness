@@ -46,7 +46,17 @@ git diff --cached
 <type>(<scope>): <中文简述>
 
 <body: 可选，补充说明>
+
+<关联 issue: 已知时必须添加，如 Closes #N 或 Refs #N>
 ```
+
+**关联 issue（重要）**：
+
+- 若能确定本次提交处理的 issue 编号（来自用户说明、对话上下文、分支名如 `feat-12-xxx`、或 body 中的线索），**必须**在 commit message 末尾单独一行标注关联 issue：
+  - 本次提交**完成/解决**了该 issue：使用 `Closes #N`（合并后自动关闭 issue）
+  - 本次提交只是**部分推进/相关**，尚未完全解决：使用 `Refs #N`
+  - 涉及多个 issue 时逐个标注，如 `Closes #12, Refs #15`
+- 若无法确定 issue 编号，可省略；**不要**凭空猜测或编造编号
 
 **示例**：
 
@@ -56,12 +66,16 @@ feat(heart-rate): 添加心率手动录入功能
 - 新增录入 Modal 组件
 - 添加 POST /heart-rate 接口
 - 编写 service 层 TDD 测试
+
+Closes #12
 ```
 
 ```
 fix(api): 修复仪表盘数据聚合查询超时
 
 添加索引并优化 SQL 查询逻辑
+
+Refs #8
 ```
 
 ```

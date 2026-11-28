@@ -40,7 +40,7 @@ disable-model-invocation: true
 
 每个经过分诊的 issue 都应恰好带有一个分类角色和一个状态角色。如果状态角色之间相互冲突，就把它标出来，并在做任何其他事情之前询问维护者。
 
-这些是规范角色名——issue tracker 中实际使用的标签字符串可能不同。这个映射应当已经提供给你——如果没有，运行 `/init_goder_harness`。
+这些是规范角色名——issue tracker 中实际使用的标签字符串可能不同。这个映射应当已经提供给你——如果没有，运行 `/init_qoder_harness`。
 
 状态转换：一个未打标签的 issue 通常先进入 `needs-triage`；从那里它转向 `needs-info`、`ready-for-agent`、`ready-for-human` 或 `wontfix`。一旦报告者回复，`needs-info` 就回到 `needs-triage`。维护者可以随时覆盖——把看起来不寻常的转换标出来，并在继续之前询问。
 
