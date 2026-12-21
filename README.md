@@ -10,6 +10,7 @@
 .
 ├── .qoder/
 │   ├── skills/         # 工程技能（斜杠命令调用）
+│   ├── references/     # 多个技能共用的参考资料
 │   ├── agents/         # 自定义 subagent（代码审查、方案提取等）
 │   └── hooks/          # Qoder 钩子兼容层
 ├── .githooks/          # Git pre-commit / pre-push hooks
@@ -33,7 +34,7 @@
 | `prototype` | 构建用完即弃的原型 |
 | `to-prd` | 将对话上下文转化为 PRD |
 | `to-spec` | 综合对话为规格文档 |
-| `to-spec-for-pm` | 将对话整理为面向 PM 的业务需求规格文档（不含技术细节） |
+| `to-spec-for-pm` | 将面向产品经理的业务规格发布到工单系统，独立于本地 PRD 流程 |
 | `to-tickets` | 拆解计划为曳光弹式工单 |
 | `triage` | issue / PR 分诊状态机 |
 | `implement` | 基于规格或工单实现工作 |
@@ -44,7 +45,6 @@
 | `pr` | 生成便于人类快速审查的 PR/MR 描述 |
 | `create-pr` | 人工触发，基于完整分支范围创建 GitHub PR 或 GitLab MR |
 | `grilling` / `grill-me` / `grill-with-docs` | 对计划或设计刨根问底 |
-| `grill-for-pm` | 面向不懂技术但熟悉业务的 PM 进行刨根问底访谈，收集需求后交给研发开发；页面内容用 ASCII 展现 |
 | `ce-compound-lite` | 轻量级复利工程，将成果沉淀为方案文档 |
 | `agents-md-refactor` / `agents-md-slim` | 重构或精简 AGENTS.md |
 | `git-commit` | 分析暂存区变更，生成 Conventional Commits 规范提交 |
@@ -55,6 +55,22 @@
 | `test3-test-matrix-builder` | 基于 PRD 与验收条件生成功能级测试矩阵 CSV |
 | `test4-validation-scope-selector` | 从测试矩阵中筛选最小可信验证集 |
 | `test5-implementation-coverage-reviewer` | 对照测试矩阵审查实现缺口与覆盖情况 |
+
+## 产品经理工作流
+
+从初稿到交接始终维护同一份 PRD。初稿详细记录用户故事、页面布局和交互流程，交接时再精简为[四段式正文](.qoder/references/pm-prd.md#四段式正文)。例如在 `feat-add-sleep` 分支上，默认使用 `docs/prd/add-sleep.md`。
+
+| 何时使用 | 命令 | 结果 |
+| --- | --- | --- |
+| 有一句话想法 | [`/grill-for-pm`](.qoder/skills/grill-for-pm/SKILL.md) | 逐项澄清场景和验收条件，在对话中确认结论 |
+| 保存讨论结果 | [`/to-prd-for-pm`](.qoder/skills/to-prd-for-pm/SKILL.md) | 写入本地初稿，标出待确认项 |
+| 制作或调整页面 | [`/implement-for-pm`](.qoder/skills/implement-for-pm/SKILL.md) | 先读 PRD，再用现有前端和本地 Mock 数据演示 |
+| 只补记业务决定 | [`/update-prd-decisions`](.qoder/skills/update-prd-decisions/SKILL.md) | 原位更新规则和受影响的验收项。原型迭代中由上一步按需调用 |
+| 准备交接研发 | [`/to-prd-final-simple`](.qoder/skills/to-prd-final-simple/SKILL.md) | 核对累计改动、页面和 Mock 数据，在原文件定稿 |
+
+换窗口后继续改页面时，重新运行 `/implement-for-pm`，必要时附上 PRD 路径。试做和纯样式调整不会写成业务规则。此流程不依赖 Rules 或 Hooks。
+
+旧的 `/maintain-prd-for-pm` 已退役。原型迭代期间用增量更新，交接时用定稿命令。按目录复制升级时请一并带上 `.qoder/references/`，并移除目标项目中残留的旧入口。
 
 ## Ralph 自动编程循环
 

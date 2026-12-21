@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 不要访谈用户——只综合你在对话中已经确认过的需求。
 
-issue tracker 与分诊（triage）标签词汇应当已经提供给你——如果没有，运行 `/init_goder_harness`。
+issue tracker 与分诊（triage）标签词汇应当已经提供给你——如果没有，运行 `/init_qoder_harness`。
 
 ## 流程
 

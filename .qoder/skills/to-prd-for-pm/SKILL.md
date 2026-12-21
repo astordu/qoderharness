@@ -1,5 +1,5 @@
 ---
-name: to-spec-for-pm
+name: to-prd-for-pm
 description: 把当前对话整理成一份面向产品经理（PM）的业务需求规格文档——用 PM 能看懂的语言，聚焦业务场景、交互流程和页面布局，不涉及技术实现细节。
 disable-model-invocation: true
 ---
@@ -14,7 +14,7 @@ disable-model-invocation: true
 
 2. **探索现有系统**：了解当前系统中相关功能的现状，以便在文档中清楚地说明「现在是什么样」和「要变成什么样」。
 
-3. 用下面的模板编写规格文档，然后把它存储到 /docs/prd/ 文件夹下
+3. 按[定位同一份 PRD](../../references/pm-prd.md#定位同一份-prd) 选定文件，用下面的详细模板编写初稿。默认保存到项目根目录下的 `docs/prd/<slug>.md`，已有同一需求的 PRD 时原地更新。
 
 <spec-template>
 
