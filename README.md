@@ -23,38 +23,93 @@
 
 ## 技能一览
 
-技能位于 `.qoder/skills/`，在 Qoder 中通过斜杠命令调用：
+技能位于 `.qoder/skills/`，在 Qoder 中通过斜杠命令调用，按用途分组如下。
+
+### 初始化与配置
 
 | 技能 | 说明 |
 | --- | --- |
 | `init_qoder_harness` | 配置 issue tracker 和分诊标签词汇。**首次使用前运行。** |
+| `setup-matt-pocock-skills` | 原版初始化技能，额外设置领域文档布局 |
+
+### 设计与建模
+
+| 技能 | 说明 |
+| --- | --- |
 | `domain-modeling` | 构建领域模型与统一语言 |
 | `codebase-design` | 设计深模块术语体系与接缝 |
 | `improve-codebase-architecture` | 扫描代码库寻找加深机会 |
 | `prototype` | 构建用完即弃的原型 |
+| `impeccable` | 前端界面设计、审查与打磨（布局、排版、动效、可访问性等） |
+
+### 需求与规划
+
+| 技能 | 说明 |
+| --- | --- |
 | `to-prd` | 将对话上下文转化为 PRD |
-| `to-spec` | 综合对话为规格文档 |
+| `to-spec` | 综合对话为本地规格文档 |
+| `to-spec-for-gitlab` | 综合对话为规格并发布到 issue tracker |
 | `to-spec-for-pm` | 将面向产品经理的业务规格发布到工单系统，独立于本地 PRD 流程 |
 | `to-tickets` | 拆解计划为曳光弹式工单 |
 | `triage` | issue / PR 分诊状态机 |
+| `grilling` / `grill-me` / `grill-with-docs` | 对计划或设计刨根问底 |
+
+### 实现与测试
+
+| 技能 | 说明 |
+| --- | --- |
 | `implement` | 基于规格或工单实现工作 |
 | `implement-with-test-matrix` | 基于 PRD 实现工作，结合测试矩阵驱动验证 |
-| `test-matrix-rules` | 测试矩阵 CSV 字段定义与取值规范（供其他技能引用） |
 | `tdd` | 测试驱动开发 |
-| `code-review` | 从规范与需求两维度审查改动 |
-| `pr` | 生成便于人类快速审查的 PR/MR 描述 |
-| `create-pr` | 人工触发，基于完整分支范围创建 GitHub PR 或 GitLab MR |
-| `grilling` / `grill-me` / `grill-with-docs` | 对计划或设计刨根问底 |
-| `ce-compound-lite` | 轻量级复利工程，将成果沉淀为方案文档 |
-| `agents-md-refactor` / `agents-md-slim` | 重构或精简 AGENTS.md |
-| `git-commit` | 分析暂存区变更，生成 Conventional Commits 规范提交 |
-| `handoff` | 压缩对话为交接文档 |
-| `ascii-pattern` | ASCII 图案库（方框图、流程图、文件树、进度条、制表符等，全中文） |
+| `test-matrix-rules` | 测试矩阵 CSV 字段定义与取值规范（供其他技能引用） |
 | `test1-prd-intent-extractor` | 从 PRD 中提取需求意图、用户故事来源与业务风险 |
 | `test2-acceptance-criteria-builder` | 将需求意图转换为 Given/When/Then 验收条件 |
 | `test3-test-matrix-builder` | 基于 PRD 与验收条件生成功能级测试矩阵 CSV |
 | `test4-validation-scope-selector` | 从测试矩阵中筛选最小可信验证集 |
 | `test5-implementation-coverage-reviewer` | 对照测试矩阵审查实现缺口与覆盖情况 |
+
+### 运行验证
+
+| 技能 | 说明 |
+| --- | --- |
+| `verify` | 端到端操作实际运行的应用，核实改动是否达到预期 |
+| `create-verification-skill` | 为项目生成驱动真实应用的本地验证技能 |
+| `maintain-verification-skill` | 定期审计验证技能与功能地图，保持其与代码一致 |
+
+### 审查与交付
+
+| 技能 | 说明 |
+| --- | --- |
+| `code-review` | 从规范、需求与审查规则三维度审查改动 |
+| `code-review-mr` | 审查 GitLab MR，可选发布 MR 评论 |
+| `security-review-mr` | 审查 GitLab MR 引入的安全问题 |
+| `pr` / `mr` | 生成便于人类快速审查的 PR/MR 描述 |
+| `create-pr` | 人工触发，基于完整分支范围创建 GitHub PR 或 GitLab MR |
+| `create-mr` | 人工触发，为已推送分支创建 GitLab MR，页面改动附操作录像 |
+| `create-branch` | 按 feat-xx / bug-xx 等前缀规范创建并推送新分支 |
+| `git-commit` | 分析暂存区变更，生成 Conventional Commits 规范提交 |
+
+### 理解与讲解
+
+| 技能 | 说明 |
+| --- | --- |
+| `how` | 讲解子系统架构与运行流程，回答"X 是怎么工作的" |
+| `why` | 追溯设计决策与权衡，回答"为什么这么做" |
+| `teach` | 组合 how 与 why，把一块工作讲透 |
+| `show-me` | 用示意图、代码草图与 HTML 工件可视化讲解当前主题 |
+
+### 沉淀与文档
+
+| 技能 | 说明 |
+| --- | --- |
+| `ce-compound-lite` | 轻量级复利工程，将成果沉淀为方案文档 |
+| `retro` | 复盘编码会话，提出改进 Agent 工作环境的建议 |
+| `handoff` | 压缩对话为交接文档 |
+| `writing-for-agents` | 为 Agent 编写文档（Skill、AGENTS.md、CLAUDE.md） |
+| `agents-md-refactor` / `agents-md-slim` | 重构或精简 AGENTS.md |
+| `ascii-pattern` | ASCII 图案库（方框图、流程图、文件树、进度条、制表符等，全中文） |
+
+产品经理专用技能（`grill-for-pm`、`to-prd-for-pm`、`implement-for-pm`、`update-prd-decisions`、`to-prd-final-simple`）见下方[产品经理工作流](#产品经理工作流)。
 
 ## 产品经理工作流
 
